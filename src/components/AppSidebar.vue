@@ -49,6 +49,5 @@ const drawerClass = computed<string>(() =>
             </div>
         </div>
         <ItemList />
-        <p class="micro text-fg-dim p-3 border-t border-line/5 shrink-0">Turing complete, by definition.</p>
     </aside>
 </template>
