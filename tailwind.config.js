@@ -1,5 +1,5 @@
 // Design tokens mirrored from patrickgoodwin.dev: a navy canvas, a mint accent,
-// IBM Plex Sans for text and IBM Plex Mono for technical labels.  Every colour resolves to
+// Geologica for text and Spline Sans Mono for technical labels.  Every colour resolves to
 // a CSS variable declared in `src/styles/app.css`, so one `data-theme` attribute
 // flips the whole theme.
 export default {
@@ -36,8 +36,8 @@ export default {
                 line: "rgb(var(--line) / <alpha-value>)",
             },
             fontFamily: {
-                sans: ["IBM Plex Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-                mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+                sans: ["Geologica", "ui-sans-serif", "system-ui", "sans-serif"],
+                mono: ['"Spline Sans Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
             },
         },
     },

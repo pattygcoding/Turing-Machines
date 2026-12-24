@@ -86,7 +86,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
 
 /* Small uppercase mono label, as on the portfolio ("PG / ENGINEERING & PRODUCT"). */
 .micro {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 10px;
@@ -98,7 +98,7 @@ pre code { white-space: pre; }
 /* A language's blue file-extension tag, e.g. ".py" / ".cs".  Declared outside .micro
    so it can opt out of the uppercase/wide tracking. */
 .lang-tag {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 10px;
     letter-spacing: 0.02em;
     text-transform: none;
