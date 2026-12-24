@@ -1,5 +1,5 @@
 // Design tokens mirrored from patrickgoodwin.dev: a navy canvas, a mint accent,
-// Geologica for text and Spline Sans Mono for technical labels.  Every colour resolves to
+// Geologica for text and Geologica for all text (mono only for code) for technical labels.  Every colour resolves to
 // a CSS variable declared in `src/styles/app.css`, so one `data-theme` attribute
 // flips the whole theme.
 export default {
@@ -37,7 +37,7 @@ export default {
             },
             fontFamily: {
                 sans: ["Geologica", "ui-sans-serif", "system-ui", "sans-serif"],
-                mono: ['"Spline Sans Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+                mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             },
         },
     },
