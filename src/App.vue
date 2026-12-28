@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from "vue";
 import AppSidebar from "./components/AppSidebar.vue";
-import ConsoleView from "./components/ConsoleView.vue";
-import DetailHeader from "./components/DetailHeader.vue";
-import EmptyState from "./components/EmptyState.vue";
-import SourceView from "./components/SourceView.vue";
-import { hasData } from "./store/data";
+import AppTopbar from "./components/AppTopbar.vue";
+import Workspace from "./components/Workspace.vue";
 import { closeMenus, closeSidebar, state } from "./store/session";
 
 // The category filter is a custom dropdown (an OS-drawn <select> popup cannot be
@@ -35,26 +32,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <!-- Three siblings, so the mounted app *is* the layout's flex row: `#app` is
-         that row (display/height/overflow in src/styles/app.css).  Wrapping them in
-         another div would put an auto-height box in between and leave the sidebar
-         unable to scroll. -->
-    <!-- Scrim behind the mobile sidebar drawer -->
-    <div :class="['fixed inset-0 z-30 bg-ink-950/60 backdrop-blur-sm lg:hidden',
-                  state.sidebarOpen ? '' : 'hidden']"
-         @click="closeSidebar()"></div>
-
-    <AppSidebar />
-
-    <!-- Main content panel -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden">
-        <DetailHeader />
-        <main class="flex-1 overflow-hidden p-3 sm:p-6 flex flex-col">
-            <template v-if="hasData">
-                <ConsoleView v-if="state.tab === 'output'" />
-                <SourceView v-else />
-            </template>
-            <EmptyState v-else />
-        </main>
+    <div class="flex h-full w-full flex-col overflow-hidden">
+        <AppTopbar />
+        <div class="flex min-h-0 flex-1 overflow-hidden">
+            <!-- Scrim behind the mobile sidebar drawer -->
+            <div :class="['fixed inset-0 top-14 z-30 bg-ink-950/60 lg:hidden',
+                          state.sidebarOpen ? '' : 'hidden']"
+                 @click="closeSidebar()"></div>
+            <AppSidebar />
+            <Workspace />
+        </div>
     </div>
 </template>
