@@ -1,5 +1,5 @@
 import { computed, reactive } from "vue";
-import type { Item, TabId } from "../types";
+import type { Item, TabId, SortMode } from "../types";
 import * as data from "./data";
 
 export type MenuId = "category";
@@ -125,6 +125,9 @@ export const state = reactive({
     scenarioId: null as string | null,
     query: "",
     category: "All",
+    sortMode: "category" as SortMode,
+    /** The landing page at the site root. */
+    home: false,
     /** The mobile drawer: a slide-in sidebar below `lg`. */
     sidebarOpen: false,
     /** The one filter dropdown allowed open at a time. */
@@ -196,6 +199,10 @@ export const categoryOptions = computed<FacetOption[]>(() => {
 });
 
 // ---- Actions --------------------------------------------------------------------
+export function setSortMode(mode: SortMode): void {
+    state.sortMode = mode;
+}
+
 export function setQuery(value: string): void {
     state.query = value;
 }
@@ -258,7 +265,15 @@ export function initSession(): void {
     if (!data.hasData) {
         return;
     }
+    const params = new URLSearchParams(window.location.search || "");
+    const tail = window.location.pathname.slice(APP_DIR.length).replace(/\/+$/, "");
+    if ((tail === "" || tail === "index.html") && !params.has("lang")) {
+        state.home = true;
+        state.langId = null;
+        return;
+    }
     const target = locationState();
+    state.home = false;
     state.langId = target.langId ?? data.defaultLangId();
     applyScenario(target.scenarioId);
     state.tab = target.explicitTab ? target.tab : data.defaultTabFor();
@@ -267,3 +282,5 @@ export function initSession(): void {
     window.addEventListener("popstate", applyLocation);
 }
 
+
+export const entryUrl = computed<string>(() => stateUrl(data.defaultLangId() ?? "", data.defaultTabFor(), null));

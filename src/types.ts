@@ -19,6 +19,8 @@ export interface Item {
 
 export type TabId = "code" | "output";
 
+export type SortMode = "category" | "alpha";
+
 export interface Scenario {
     id: string;
     label: string;

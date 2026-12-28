@@ -62,7 +62,7 @@ The showcase dashboard is a Vue 3 + TypeScript app (`src/`) built by Vite and
 served with generated data from `public/dashboard-data.js`.
 
 ```
-src/components/        AppTopbar, AppSidebar, Workspace, ItemList, FacetDropdown,
+src/components/        AppTopbar, HomePage, AppSidebar, Workspace, ItemList, FacetDropdown,
                        SourceView, ConsoleView, EmptyState
 src/store/data.ts      reads window.TURING_MACHINE_DATA and answers lookups over it
 src/store/session.ts   selection, URL routing, console capture, facets
